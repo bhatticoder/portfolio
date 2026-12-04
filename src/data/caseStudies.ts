@@ -26,6 +26,7 @@ export const projectCategories = [
   { id: "wordpress", label: "WordPress Sites" },
   { id: "ai-vision", label: "AI & Computer Vision" },
   { id: "ai-agents", label: "AI Agents & Automation" },
+  { id: "game-dev", label: "Games & AR" },
   { id: "desktop", label: "Desktop & Tools" },
 ] as const;
 

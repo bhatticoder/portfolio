@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <span>View GitHub Code</span>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
               </a>
-            ) : (
+            ) : project.links.video ? null : (
               <span className="inline-flex items-center gap-1.5 px-4 h-10 border border-line bg-surface rounded-xl text-xs font-mono text-muted select-none cursor-not-allowed">
                 <ShieldCheck className="w-4 h-4 text-accent" strokeWidth={1.5} />
                 <span>Code available under NDA / on request</span>
@@ -105,7 +105,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 h-10 bg-surface border border-line text-ink font-sans text-sm font-medium rounded-xl hover:bg-paper transition-colors"
               >
-                <span>Read Technical Writeup</span>
+                <span>
+                  {project.links.writeup.includes("instagram.com")
+                    ? "Watch on Instagram"
+                    : "Read Technical Writeup"}
+                </span>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
               </a>
             )}
