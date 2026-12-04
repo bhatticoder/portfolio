@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { caseStudies, CaseStudy } from "@/data/caseStudies";
+import { caseStudies, CaseStudy, projectCategories } from "@/data/caseStudies";
 import { metrics } from "@/data/metrics";
 import { ArchDiagram } from "@/components/ArchDiagram";
-import { ExternalLink, X, Layers, ArrowRight } from "lucide-react";
+import { ExternalLink, X, Layers, ArrowRight, Play } from "lucide-react";
 
 interface CaseStudiesProps {
   initialProjects?: CaseStudy[];
@@ -46,6 +46,8 @@ export function CaseStudies({
   );
   const [detailStudy, setDetailStudy] = useState<CaseStudy | null>(null);
   const [prevSelectedId, setPrevSelectedId] = useState(selectedId);
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   // Dynamically load freshest projects from DB
   useEffect(() => {
@@ -102,9 +104,22 @@ export function CaseStudies({
     [onSelectId]
   );
 
+  const filteredProjects =
+    activeCategory === "all"
+      ? projectsList
+      : projectsList.filter((p) => p.category === activeCategory);
   const displayedProjects = limit
-    ? projectsList.slice(0, limit)
-    : projectsList;
+    ? filteredProjects.slice(0, limit)
+    : filteredProjects;
+  const categoryTabs = [
+    { id: "all", label: "All", count: projectsList.length },
+    ...projectCategories
+      .map((c) => ({
+        ...c,
+        count: projectsList.filter((p) => p.category === c.id).length,
+      }))
+      .filter((c) => c.count > 0),
+  ];
 
   return (
     <div id="work" className="space-y-8">
@@ -150,6 +165,38 @@ export function CaseStudies({
         </div>
       </div>
 
+      {/* Category filter */}
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"
+      >
+        {categoryTabs.map((c) => {
+          const active = activeCategory === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setActiveCategory(c.id)}
+              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
+                active
+                  ? "bg-accent text-white border-accent"
+                  : "bg-surface border-line text-muted hover:text-ink hover:border-ink/40"
+              }`}
+            >
+              {c.label}
+              <span
+                className={`font-mono text-[11px] ${active ? "text-white/80" : "text-muted/70"}`}
+              >
+                {c.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* 2x2 Grid of Large Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {displayedProjects.map((cs) => {
@@ -161,7 +208,17 @@ export function CaseStudies({
               <div>
                 {/* Visual Thumbnail (16:10 aspect ratio) */}
                 <div className="relative aspect-[16/10] bg-paper border-b border-line flex flex-col items-center justify-center text-center select-none overflow-hidden group">
-                  {cs.image ? (
+                  {playingId === cs.id && cs.links.video ? (
+                    <video
+                      src={cs.links.video}
+                      poster={cs.image || undefined}
+                      controls
+                      autoPlay
+                      muted
+                      playsInline
+                      className="w-full h-full object-contain bg-black"
+                    />
+                  ) : cs.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={cs.image}
@@ -180,6 +237,19 @@ export function CaseStudies({
                         Screenshot coming
                       </span>
                     </div>
+                  )}
+                  {cs.links.video && playingId !== cs.id && (
+                    <button
+                      type="button"
+                      onClick={() => setPlayingId(cs.id)}
+                      aria-label={`Play ${cs.title} video walkthrough`}
+                      className="absolute inset-0 flex items-center justify-center bg-black/0 hover:bg-black/25 transition-colors cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 text-white text-sm font-medium shadow-lg backdrop-blur-xs">
+                        <Play className="w-4 h-4 fill-current" strokeWidth={1.5} />
+                        Watch walkthrough
+                      </span>
+                    </button>
                   )}
                 </div>
 
