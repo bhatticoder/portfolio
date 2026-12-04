@@ -371,7 +371,7 @@ export function CaseStudies({
                       <span>Live demo</span>
                       <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </a>
-                  ) : (
+                  ) : cs.links.video ? null : (
                     <span className="inline-flex items-center px-2 py-1 text-xs text-muted/70 font-mono">
                       Live demo: On request (NDA)
                     </span>
@@ -387,7 +387,7 @@ export function CaseStudies({
                       <span>View code</span>
                       <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </a>
-                  ) : (
+                  ) : cs.links.video ? null : (
                     <span className="inline-flex items-center px-2 py-1 text-xs text-muted/70 font-mono">
                       Code: On request (NDA)
                     </span>
@@ -400,7 +400,11 @@ export function CaseStudies({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-paper border border-line rounded-lg text-xs font-medium text-ink hover:border-ink/40 transition-colors"
                     >
-                      <span>Writeup</span>
+                      <span>
+                        {cs.links.writeup.includes("instagram.com")
+                          ? "Instagram"
+                          : "Writeup"}
+                      </span>
                       <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </a>
                   )}
