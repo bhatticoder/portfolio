@@ -4,8 +4,9 @@
     "title": "ArcherSTEM",
     "subtitle": "Educational publishing & interactive STEM learning ecosystem",
     "tag": "WordPress · LMS & eCommerce · Publishing",
+    "category": "wordpress",
     "featured": true,
-    "image": null,
+    "image": "/videos/archerstem-poster.jpg",
     "plain": {
       "problem": "Delivering modern STEM, coding, and financial literacy curricula across print workbooks and instant digital downloads is complex for educational publishers.",
       "built": "Architected and deployed ArcherSTEM on WordPress with a custom digital eBook portal, fillable PDF downloads, curriculum alignment standards, and automated checkout.",
@@ -20,30 +21,85 @@
         "Configured server-side caching (LiteSpeed) and WebP image optimization to maintain sub-second page loads."
       ],
       "tradeoffs": [
-        ["Custom WordPress CMS over headless LMS", "Far faster authoring workflow for curriculum writers, in exchange for monolithic backend coupling"],
-        ["Server-side caching over dynamic client rendering", "Significantly reduced server TTFB for search visitors, requiring cache purging on book updates"]
+        [
+          "Custom WordPress CMS over headless LMS",
+          "Far faster authoring workflow for curriculum writers, in exchange for monolithic backend coupling"
+        ],
+        [
+          "Server-side caching over dynamic client rendering",
+          "Significantly reduced server TTFB for search visitors, requiring cache purging on book updates"
+        ]
       ],
-      "stack": ["WordPress", "WooCommerce", "PHP 8.2", "MySQL", "LiteSpeed Cache", "Tailwind CSS", "Stripe API"],
+      "stack": [
+        "WordPress",
+        "WooCommerce",
+        "PHP 8.2",
+        "MySQL",
+        "LiteSpeed Cache",
+        "Tailwind CSS",
+        "Stripe API"
+      ],
       "metricsKey": "archerstem",
       "diagram": {
         "ariaLabel": "ArcherSTEM architecture: student visitor, WordPress LMS engine, WooCommerce digital checkout, secure download vault, and curriculum delivery portal.",
         "nodes": [
-          { "id": "vis", "label": "Learners & Schools", "sub": "interactive portal", "x": 30, "y": 80, "w": 180 },
-          { "id": "cms", "label": "WordPress LMS", "sub": "curriculum & workbooks", "x": 260, "y": 80, "w": 180 },
-          { "id": "sec", "label": "WooCommerce Engine", "sub": "instant digital licensing", "x": 490, "y": 20, "w": 180 },
-          { "id": "vault", "label": "Secure Asset Vault", "sub": "watermarked PDF delivery", "x": 490, "y": 140, "w": 180 }
+          {
+            "id": "vis",
+            "label": "Learners & Schools",
+            "sub": "interactive portal",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "cms",
+            "label": "WordPress LMS",
+            "sub": "curriculum & workbooks",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "sec",
+            "label": "WooCommerce Engine",
+            "sub": "instant digital licensing",
+            "x": 490,
+            "y": 20,
+            "w": 180
+          },
+          {
+            "id": "vault",
+            "label": "Secure Asset Vault",
+            "sub": "watermarked PDF delivery",
+            "x": 490,
+            "y": 140,
+            "w": 180
+          }
         ],
         "edges": [
-          { "from": "vis", "to": "cms", "label": "browse" },
-          { "from": "cms", "to": "sec", "label": "checkout" },
-          { "from": "sec", "to": "vault", "label": "fulfill" }
+          {
+            "from": "vis",
+            "to": "cms",
+            "label": "browse"
+          },
+          {
+            "from": "cms",
+            "to": "sec",
+            "label": "checkout"
+          },
+          {
+            "from": "sec",
+            "to": "vault",
+            "label": "fulfill"
+          }
         ]
       }
     },
     "links": {
       "github": null,
       "demo": "https://archerstem.com/",
-      "writeup": null
+      "writeup": null,
+      "video": "/videos/archerstem-walkthrough.mp4"
     }
   },
   {
@@ -51,6 +107,7 @@
     "title": "ScienceQuick",
     "subtitle": "Evidence-based health, nutrition & holistic science publication",
     "tag": "WordPress · Digital Media · High-Speed Publishing",
+    "category": "wordpress",
     "featured": true,
     "image": "https://sciencequick.com/wp-content/uploads/2025/03/Untitled-design.png",
     "plain": {
@@ -67,28 +124,71 @@
         "Automated WebP media conversion pipelines reducing payload weight by 68%."
       ],
       "tradeoffs": [
-        ["Static edge caching over dynamic recommendation widgets", "Maximized mobile load speeds at the expense of individualized content personalization"],
-        ["Lightweight custom theme over multi-purpose page builders", "Cleaner DOM tree and higher PageSpeed scores, requiring code updates for layout revisions"]
+        [
+          "Static edge caching over dynamic recommendation widgets",
+          "Maximized mobile load speeds at the expense of individualized content personalization"
+        ],
+        [
+          "Lightweight custom theme over multi-purpose page builders",
+          "Cleaner DOM tree and higher PageSpeed scores, requiring code updates for layout revisions"
+        ]
       ],
-      "stack": ["WordPress", "PHP 8.2", "Redis Caching", "Cloudflare CDN", "REST API", "SEO Schema JSON-LD"],
+      "stack": [
+        "WordPress",
+        "PHP 8.2",
+        "Redis Caching",
+        "Cloudflare CDN",
+        "REST API",
+        "SEO Schema JSON-LD"
+      ],
       "metricsKey": "sciencequick",
       "diagram": {
         "ariaLabel": "ScienceQuick architecture: mobile reader, Cloudflare Edge CDN, Redis Object Cache, WordPress publishing engine, and SEO structured output.",
         "nodes": [
-          { "id": "rdr", "label": "Mobile Readers", "sub": "organic search traffic", "x": 30, "y": 80, "w": 180 },
-          { "id": "cdn", "label": "Cloudflare Edge", "sub": "global caching & SSL", "x": 260, "y": 80, "w": 180 },
-          { "id": "wp", "label": "WordPress Engine", "sub": "PHP 8.2 & Redis cache", "x": 490, "y": 80, "w": 180 }
+          {
+            "id": "rdr",
+            "label": "Mobile Readers",
+            "sub": "organic search traffic",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "cdn",
+            "label": "Cloudflare Edge",
+            "sub": "global caching & SSL",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "wp",
+            "label": "WordPress Engine",
+            "sub": "PHP 8.2 & Redis cache",
+            "x": 490,
+            "y": 80,
+            "w": 180
+          }
         ],
         "edges": [
-          { "from": "rdr", "to": "cdn", "label": "request" },
-          { "from": "cdn", "to": "wp", "label": "cache miss" }
+          {
+            "from": "rdr",
+            "to": "cdn",
+            "label": "request"
+          },
+          {
+            "from": "cdn",
+            "to": "wp",
+            "label": "cache miss"
+          }
         ]
       }
     },
     "links": {
       "github": null,
       "demo": "https://sciencequick.com/",
-      "writeup": null
+      "writeup": null,
+      "video": "/videos/sciencequick-walkthrough.mp4"
     }
   },
   {
@@ -96,6 +196,7 @@
     "title": "Annals of Curiosity",
     "subtitle": "Scholarly peer-reviewed medical journals & research education platform",
     "tag": "WordPress · Academic Journal · Scholarly CMS",
+    "category": "wordpress",
     "featured": true,
     "image": "/images/annals-of-curiosity.png",
     "plain": {
@@ -112,30 +213,85 @@
         "Hardened WordPress security headers and configured automated database backups for research data integrity."
       ],
       "tradeoffs": [
-        ["WordPress custom taxonomy over Open Journal Systems (OJS)", "Unmatched UI design freedom and mobile accessibility, requiring custom bibliographic metadata formatting"],
-        ["Open-access repository over paywalled access", "Direct global clinician impact, traded for institutional subscription revenue models"]
+        [
+          "WordPress custom taxonomy over Open Journal Systems (OJS)",
+          "Unmatched UI design freedom and mobile accessibility, requiring custom bibliographic metadata formatting"
+        ],
+        [
+          "Open-access repository over paywalled access",
+          "Direct global clinician impact, traded for institutional subscription revenue models"
+        ]
       ],
-      "stack": ["WordPress", "Custom Post Types", "PHP", "MySQL", "Dublin Core", "Google Scholar Metadata", "Nginx"],
+      "stack": [
+        "WordPress",
+        "Custom Post Types",
+        "PHP",
+        "MySQL",
+        "Dublin Core",
+        "Google Scholar Metadata",
+        "Nginx"
+      ],
       "metricsKey": "annalsofcuriosity",
       "diagram": {
         "ariaLabel": "Annals of Curiosity architecture: researchers and authors, editorial desk, custom taxonomy engine, peer-review archive, and academic search indexing.",
         "nodes": [
-          { "id": "auth", "label": "Authors & Clinicians", "sub": "manuscript submission", "x": 30, "y": 80, "w": 180 },
-          { "id": "desk", "label": "Editorial Desk", "sub": "peer review workflow", "x": 260, "y": 80, "w": 180 },
-          { "id": "arch", "label": "Journal Archive", "sub": "ACE & ACSC issues", "x": 490, "y": 20, "w": 180 },
-          { "id": "meta", "label": "Scholar Indexing", "sub": "Dublin Core & DOI", "x": 490, "y": 140, "w": 180 }
+          {
+            "id": "auth",
+            "label": "Authors & Clinicians",
+            "sub": "manuscript submission",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "desk",
+            "label": "Editorial Desk",
+            "sub": "peer review workflow",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "arch",
+            "label": "Journal Archive",
+            "sub": "ACE & ACSC issues",
+            "x": 490,
+            "y": 20,
+            "w": 180
+          },
+          {
+            "id": "meta",
+            "label": "Scholar Indexing",
+            "sub": "Dublin Core & DOI",
+            "x": 490,
+            "y": 140,
+            "w": 180
+          }
         ],
         "edges": [
-          { "from": "auth", "to": "desk", "label": "submit" },
-          { "from": "desk", "to": "arch", "label": "publish" },
-          { "from": "arch", "to": "meta", "label": "index" }
+          {
+            "from": "auth",
+            "to": "desk",
+            "label": "submit"
+          },
+          {
+            "from": "desk",
+            "to": "arch",
+            "label": "publish"
+          },
+          {
+            "from": "arch",
+            "to": "meta",
+            "label": "index"
+          }
         ]
       }
     },
     "links": {
       "github": null,
       "demo": "https://annalsofcuriosity.com/",
-      "writeup": null
+      "writeup": null,
+      "video": "/videos/annalsofcuriosity-walkthrough.mp4"
     }
   },
   {
@@ -143,6 +299,7 @@
     "title": "Automated FIFA Commentary Engine",
     "subtitle": "Real-time AI football commentary with Computer Vision, NLP & TTS",
     "tag": "Computer Vision · YOLOv8 · GPT-4o · TTS",
+    "category": "ai-vision",
     "featured": true,
     "image": "https://raw.githubusercontent.com/bhatticoder/Automated-Fifa-Commentary/main/assets/banner.png",
     "plain": {
@@ -161,25 +318,87 @@
         "OpenAI TTS-1 synthesizes lifelike speech audio, composited into the final video via MoviePy."
       ],
       "tradeoffs": [
-        ["Sampling every 90th frame over continuous inference", "Dramatically reduced compute cost and latency with negligible loss in event detection"],
-        ["ByteTrack over deep appearance re-ID", "Faster real-time tracking performance on CPU/modest GPU without heavyweight feature extraction"]
+        [
+          "Sampling every 90th frame over continuous inference",
+          "Dramatically reduced compute cost and latency with negligible loss in event detection"
+        ],
+        [
+          "ByteTrack over deep appearance re-ID",
+          "Faster real-time tracking performance on CPU/modest GPU without heavyweight feature extraction"
+        ]
       ],
-      "stack": ["Python", "YOLOv8", "ByteTrack", "OpenCV", "GPT-4o-mini Vision", "OpenAI TTS", "MoviePy", "PyTorch"],
+      "stack": [
+        "Python",
+        "YOLOv8",
+        "ByteTrack",
+        "OpenCV",
+        "GPT-4o-mini Vision",
+        "OpenAI TTS",
+        "MoviePy",
+        "PyTorch"
+      ],
       "metricsKey": "fifa",
       "diagram": {
         "ariaLabel": "FIFA Commentary Pipeline: video input, YOLOv8 detection, ByteTrack tracking, GPT-4o Vision event classifier, GPT commentary generator, OpenAI TTS, and final video compositor.",
         "nodes": [
-          { "id": "inp", "label": "Match Video", "sub": "MP4/AVI input", "x": 20, "y": 80, "w": 160 },
-          { "id": "det", "label": "YOLOv8 + ByteTrack", "sub": "player/ball tracking", "x": 210, "y": 80, "w": 170 },
-          { "id": "cls", "label": "GPT-4o Vision", "sub": "event classification", "x": 410, "y": 30, "w": 170 },
-          { "id": "nlp", "label": "GPT Broadcaster", "sub": "commentary generation", "x": 410, "y": 140, "w": 170 },
-          { "id": "tts", "label": "OpenAI TTS + MoviePy", "sub": "speech sync & export", "x": 610, "y": 80, "w": 180 }
+          {
+            "id": "inp",
+            "label": "Match Video",
+            "sub": "MP4/AVI input",
+            "x": 20,
+            "y": 80,
+            "w": 160
+          },
+          {
+            "id": "det",
+            "label": "YOLOv8 + ByteTrack",
+            "sub": "player/ball tracking",
+            "x": 210,
+            "y": 80,
+            "w": 170
+          },
+          {
+            "id": "cls",
+            "label": "GPT-4o Vision",
+            "sub": "event classification",
+            "x": 410,
+            "y": 30,
+            "w": 170
+          },
+          {
+            "id": "nlp",
+            "label": "GPT Broadcaster",
+            "sub": "commentary generation",
+            "x": 410,
+            "y": 140,
+            "w": 170
+          },
+          {
+            "id": "tts",
+            "label": "OpenAI TTS + MoviePy",
+            "sub": "speech sync & export",
+            "x": 610,
+            "y": 80,
+            "w": 180
+          }
         ],
         "edges": [
-          { "from": "inp", "to": "det" },
-          { "from": "det", "to": "cls" },
-          { "from": "cls", "to": "nlp" },
-          { "from": "nlp", "to": "tts" }
+          {
+            "from": "inp",
+            "to": "det"
+          },
+          {
+            "from": "det",
+            "to": "cls"
+          },
+          {
+            "from": "cls",
+            "to": "nlp"
+          },
+          {
+            "from": "nlp",
+            "to": "tts"
+          }
         ]
       }
     },
@@ -195,6 +414,7 @@
     "title": "3D Scanner & Image-to-3D Generator",
     "subtitle": "Open-source local image-to-3D pipeline with hardware turntable integration",
     "tag": "Computer Vision · 3D AI · TripoSR · PyQt6",
+    "category": "ai-vision",
     "featured": true,
     "image": null,
     "plain": {
@@ -211,23 +431,75 @@
         "Generates studio-lit Blender scenes with automated camera positioning, lighting, and PBR material setup."
       ],
       "tradeoffs": [
-        ["Local TripoSR over cloud APIs", "Zero operating costs and total privacy, requiring minimum 4GB local GPU for 5-second inference"],
-        ["Arduino serial control over custom hardware PCB", "Accessible to any maker and hobbyist with off-the-shelf components"]
+        [
+          "Local TripoSR over cloud APIs",
+          "Zero operating costs and total privacy, requiring minimum 4GB local GPU for 5-second inference"
+        ],
+        [
+          "Arduino serial control over custom hardware PCB",
+          "Accessible to any maker and hobbyist with off-the-shelf components"
+        ]
       ],
-      "stack": ["Python", "PyTorch", "TripoSR", "PyQt6", "OpenCV", "Blender Python API", "Arduino C++", "GLB/STL/FBX"],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "TripoSR",
+        "PyQt6",
+        "OpenCV",
+        "Blender Python API",
+        "Arduino C++",
+        "GLB/STL/FBX"
+      ],
       "metricsKey": "scanner3d",
       "diagram": {
         "ariaLabel": "3D Scanner pipeline: camera and Arduino turntable, image intake, TripoSR neural reconstruction, mesh processing, and multi-format Blender export.",
         "nodes": [
-          { "id": "cam", "label": "Turntable + Camera", "sub": "Arduino serial capture", "x": 30, "y": 80, "w": 180 },
-          { "id": "gui", "label": "PyQt6 Desktop App", "sub": "preview & calibration", "x": 260, "y": 80, "w": 180 },
-          { "id": "ai", "label": "TripoSR Neural Engine", "sub": "local single-image to 3D", "x": 490, "y": 20, "w": 180 },
-          { "id": "exp", "label": "Blender Studio Export", "sub": "GLB, OBJ, STL, FBX", "x": 490, "y": 140, "w": 180 }
+          {
+            "id": "cam",
+            "label": "Turntable + Camera",
+            "sub": "Arduino serial capture",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "gui",
+            "label": "PyQt6 Desktop App",
+            "sub": "preview & calibration",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "ai",
+            "label": "TripoSR Neural Engine",
+            "sub": "local single-image to 3D",
+            "x": 490,
+            "y": 20,
+            "w": 180
+          },
+          {
+            "id": "exp",
+            "label": "Blender Studio Export",
+            "sub": "GLB, OBJ, STL, FBX",
+            "x": 490,
+            "y": 140,
+            "w": 180
+          }
         ],
         "edges": [
-          { "from": "cam", "to": "gui" },
-          { "from": "gui", "to": "ai" },
-          { "from": "ai", "to": "exp" }
+          {
+            "from": "cam",
+            "to": "gui"
+          },
+          {
+            "from": "gui",
+            "to": "ai"
+          },
+          {
+            "from": "ai",
+            "to": "exp"
+          }
         ]
       }
     },
@@ -242,6 +514,7 @@
     "title": "DocSentry",
     "subtitle": "Autonomous documentation-integrity agent",
     "tag": "agents · retrieval · CI",
+    "category": "ai-agents",
     "featured": true,
     "image": null,
     "plain": {
@@ -259,31 +532,113 @@
         "Ships an interactive static/React monitoring dashboard for runs, findings and outcomes."
       ],
       "tradeoffs": [
-        ["AST-level diffing over line diffs", "Needs a grammar per language; unsupported languages fall back to coarse chunks"],
-        ["Hybrid retrieval over embeddings alone", "A second index to maintain and a score-fusion step to tune"],
-        ["Multiple model providers with a local fallback", "More orchestration code; verdicts need an agreement policy"],
-        ["Self-verification before opening issues", "Extra model calls per finding, traded for fewer false-positive issues"]
+        [
+          "AST-level diffing over line diffs",
+          "Needs a grammar per language; unsupported languages fall back to coarse chunks"
+        ],
+        [
+          "Hybrid retrieval over embeddings alone",
+          "A second index to maintain and a score-fusion step to tune"
+        ],
+        [
+          "Multiple model providers with a local fallback",
+          "More orchestration code; verdicts need an agreement policy"
+        ],
+        [
+          "Self-verification before opening issues",
+          "Extra model calls per finding, traded for fewer false-positive issues"
+        ]
       ],
-      "stack": ["Python", "Tree-sitter", "BM25", "ChromaDB", "Groq", "Gemini", "Ollama", "GitHub Actions", "React"],
+      "stack": [
+        "Python",
+        "Tree-sitter",
+        "BM25",
+        "ChromaDB",
+        "Groq",
+        "Gemini",
+        "Ollama",
+        "GitHub Actions",
+        "React"
+      ],
       "metricsKey": "docsentry",
       "diagram": {
         "ariaLabel": "DocSentry pipeline: git diff to AST parse, hybrid retrieval, multi-model evaluation, self-verification, then GitHub issue or fix PR and a dashboard.",
         "nodes": [
-          { "id": "diff", "label": "Git diff", "sub": "PR / push", "x": 20, "y": 30 },
-          { "id": "ast", "label": "Tree-sitter AST", "sub": "symbol-level changes", "x": 200, "y": 30 },
-          { "id": "ret", "label": "Hybrid retrieval", "sub": "BM25 + dense vectors", "x": 380, "y": 30 },
-          { "id": "eval", "label": "Multi-model eval", "sub": "Groq / Gemini / Ollama", "x": 560, "y": 30 },
-          { "id": "ver", "label": "Self-verification", "sub": "re-check before acting", "x": 560, "y": 150 },
-          { "id": "act", "label": "Issue or fix PR", "sub": "GitHub API", "x": 380, "y": 150 },
-          { "id": "dash", "label": "Dashboard", "sub": "React, runs + findings", "x": 200, "y": 150 }
+          {
+            "id": "diff",
+            "label": "Git diff",
+            "sub": "PR / push",
+            "x": 20,
+            "y": 30
+          },
+          {
+            "id": "ast",
+            "label": "Tree-sitter AST",
+            "sub": "symbol-level changes",
+            "x": 200,
+            "y": 30
+          },
+          {
+            "id": "ret",
+            "label": "Hybrid retrieval",
+            "sub": "BM25 + dense vectors",
+            "x": 380,
+            "y": 30
+          },
+          {
+            "id": "eval",
+            "label": "Multi-model eval",
+            "sub": "Groq / Gemini / Ollama",
+            "x": 560,
+            "y": 30
+          },
+          {
+            "id": "ver",
+            "label": "Self-verification",
+            "sub": "re-check before acting",
+            "x": 560,
+            "y": 150
+          },
+          {
+            "id": "act",
+            "label": "Issue or fix PR",
+            "sub": "GitHub API",
+            "x": 380,
+            "y": 150
+          },
+          {
+            "id": "dash",
+            "label": "Dashboard",
+            "sub": "React, runs + findings",
+            "x": 200,
+            "y": 150
+          }
         ],
         "edges": [
-          { "from": "diff", "to": "ast" },
-          { "from": "ast", "to": "ret" },
-          { "from": "ret", "to": "eval" },
-          { "from": "eval", "to": "ver" },
-          { "from": "ver", "to": "act" },
-          { "from": "act", "to": "dash" }
+          {
+            "from": "diff",
+            "to": "ast"
+          },
+          {
+            "from": "ast",
+            "to": "ret"
+          },
+          {
+            "from": "ret",
+            "to": "eval"
+          },
+          {
+            "from": "eval",
+            "to": "ver"
+          },
+          {
+            "from": "ver",
+            "to": "act"
+          },
+          {
+            "from": "act",
+            "to": "dash"
+          }
         ]
       }
     },
@@ -298,6 +653,7 @@
     "title": "Radiology & Document Pipeline",
     "subtitle": "Multi-Agent report analyzer with consensus gate and human fallback",
     "tag": "Multi-Agent · JavaScript · Safety",
+    "category": "ai-agents",
     "featured": true,
     "image": null,
     "plain": {
@@ -314,34 +670,126 @@
         "Computes a consensus score across models; below strict threshold the case is routed to manual triage."
       ],
       "tradeoffs": [
-        ["Redaction before inference", "Some context is lost, which can reduce model accuracy on edge cases"],
-        ["Multiple critics in parallel", "Higher cost and token usage per document"],
-        ["Strict consensus threshold", "More cases land in the human queue; throughput is tuned against safety"]
+        [
+          "Redaction before inference",
+          "Some context is lost, which can reduce model accuracy on edge cases"
+        ],
+        [
+          "Multiple critics in parallel",
+          "Higher cost and token usage per document"
+        ],
+        [
+          "Strict consensus threshold",
+          "More cases land in the human queue; throughput is tuned against safety"
+        ]
       ],
-      "stack": ["JavaScript", "Multi-Agent LLMs", "PII/PHI redaction", "Consensus Gate", "Human-in-the-loop"],
+      "stack": [
+        "JavaScript",
+        "Multi-Agent LLMs",
+        "PII/PHI redaction",
+        "Consensus Gate",
+        "Human-in-the-loop"
+      ],
       "metricsKey": "radiology",
       "diagram": {
         "ariaLabel": "Radiology pipeline: intake, PII/PHI redaction, three parallel specialist critics, a consensus gate that either releases a structured report or routes to human triage.",
         "nodes": [
-          { "id": "in", "label": "Intake", "sub": "document / report", "x": 20, "y": 90 },
-          { "id": "red", "label": "PII/PHI redaction", "sub": "before any model call", "x": 200, "y": 90 },
-          { "id": "c1", "label": "Critic A", "sub": "specialist prompt", "x": 380, "y": 10 },
-          { "id": "c2", "label": "Critic B", "sub": "specialist prompt", "x": 380, "y": 90 },
-          { "id": "c3", "label": "Critic C", "sub": "specialist prompt", "x": 380, "y": 170 },
-          { "id": "gate", "label": "Consensus gate", "sub": "strict threshold", "x": 560, "y": 90 },
-          { "id": "rep", "label": "Structured report", "sub": "consensus met", "x": 560, "y": 10 },
-          { "id": "hitl", "label": "Human triage", "sub": "consensus below threshold", "x": 560, "y": 170 }
+          {
+            "id": "in",
+            "label": "Intake",
+            "sub": "document / report",
+            "x": 20,
+            "y": 90
+          },
+          {
+            "id": "red",
+            "label": "PII/PHI redaction",
+            "sub": "before any model call",
+            "x": 200,
+            "y": 90
+          },
+          {
+            "id": "c1",
+            "label": "Critic A",
+            "sub": "specialist prompt",
+            "x": 380,
+            "y": 10
+          },
+          {
+            "id": "c2",
+            "label": "Critic B",
+            "sub": "specialist prompt",
+            "x": 380,
+            "y": 90
+          },
+          {
+            "id": "c3",
+            "label": "Critic C",
+            "sub": "specialist prompt",
+            "x": 380,
+            "y": 170
+          },
+          {
+            "id": "gate",
+            "label": "Consensus gate",
+            "sub": "strict threshold",
+            "x": 560,
+            "y": 90
+          },
+          {
+            "id": "rep",
+            "label": "Structured report",
+            "sub": "consensus met",
+            "x": 560,
+            "y": 10
+          },
+          {
+            "id": "hitl",
+            "label": "Human triage",
+            "sub": "consensus below threshold",
+            "x": 560,
+            "y": 170
+          }
         ],
         "edges": [
-          { "from": "in", "to": "red" },
-          { "from": "red", "to": "c1" },
-          { "from": "red", "to": "c2" },
-          { "from": "red", "to": "c3" },
-          { "from": "c1", "to": "gate" },
-          { "from": "c2", "to": "gate" },
-          { "from": "c3", "to": "gate" },
-          { "from": "gate", "to": "rep", "label": "pass" },
-          { "from": "gate", "to": "hitl", "label": "fail" }
+          {
+            "from": "in",
+            "to": "red"
+          },
+          {
+            "from": "red",
+            "to": "c1"
+          },
+          {
+            "from": "red",
+            "to": "c2"
+          },
+          {
+            "from": "red",
+            "to": "c3"
+          },
+          {
+            "from": "c1",
+            "to": "gate"
+          },
+          {
+            "from": "c2",
+            "to": "gate"
+          },
+          {
+            "from": "c3",
+            "to": "gate"
+          },
+          {
+            "from": "gate",
+            "to": "rep",
+            "label": "pass"
+          },
+          {
+            "from": "gate",
+            "to": "hitl",
+            "label": "fail"
+          }
         ]
       }
     },
@@ -356,6 +804,7 @@
     "title": "Real-Time Vehicle & Plate Recognition",
     "subtitle": "Automatic Number Plate Recognition (ANPR) and tracking",
     "tag": "PyTorch · YOLOv8 · Computer Vision",
+    "category": "ai-vision",
     "featured": true,
     "image": null,
     "plain": {
@@ -372,31 +821,110 @@
         "Frame-skipping heuristics cap per-frame cost for latency-constrained environments."
       ],
       "tradeoffs": [
-        ["Frame skipping", "Fast-moving vehicles may be sampled less often; tuned per camera"],
-        ["Tracking before OCR", "Added tracker state, in exchange for OCR once per vehicle and consistent IDs"],
-        ["Rule-based correction after OCR", "Rules are tied to a plate format and need per-region maintenance"],
-        ["Off-the-shelf OCR", "Lower ceiling than a plate-specific trained model, much faster to deploy"]
+        [
+          "Frame skipping",
+          "Fast-moving vehicles may be sampled less often; tuned per camera"
+        ],
+        [
+          "Tracking before OCR",
+          "Added tracker state, in exchange for OCR once per vehicle and consistent IDs"
+        ],
+        [
+          "Rule-based correction after OCR",
+          "Rules are tied to a plate format and need per-region maintenance"
+        ],
+        [
+          "Off-the-shelf OCR",
+          "Lower ceiling than a plate-specific trained model, much faster to deploy"
+        ]
       ],
-      "stack": ["Python", "PyTorch", "YOLOv8", "OpenCV", "ByteTrack / SORT", "EasyOCR"],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "YOLOv8",
+        "OpenCV",
+        "ByteTrack / SORT",
+        "EasyOCR"
+      ],
       "metricsKey": "anpr",
       "diagram": {
         "ariaLabel": "ANPR pipeline: video stream, frame skipper, YOLOv8 detection, tracker, OCR, character correction and per-track plate output.",
         "nodes": [
-          { "id": "vid", "label": "Video stream", "sub": "RTSP / file", "x": 20, "y": 30 },
-          { "id": "skip", "label": "Frame skipper", "sub": "latency heuristics", "x": 200, "y": 30 },
-          { "id": "yolo", "label": "YOLOv8", "sub": "vehicle + plate boxes", "x": 380, "y": 30 },
-          { "id": "trk", "label": "SORT / ByteTrack", "sub": "persistent track IDs", "x": 560, "y": 30 },
-          { "id": "ocr", "label": "EasyOCR", "sub": "plate crop to text", "x": 560, "y": 150 },
-          { "id": "fix", "label": "Char correction", "sub": "regex + format rules", "x": 380, "y": 150 },
-          { "id": "out", "label": "Plate per track", "sub": "final read", "x": 200, "y": 150 }
+          {
+            "id": "vid",
+            "label": "Video stream",
+            "sub": "RTSP / file",
+            "x": 20,
+            "y": 30
+          },
+          {
+            "id": "skip",
+            "label": "Frame skipper",
+            "sub": "latency heuristics",
+            "x": 200,
+            "y": 30
+          },
+          {
+            "id": "yolo",
+            "label": "YOLOv8",
+            "sub": "vehicle + plate boxes",
+            "x": 380,
+            "y": 30
+          },
+          {
+            "id": "trk",
+            "label": "SORT / ByteTrack",
+            "sub": "persistent track IDs",
+            "x": 560,
+            "y": 30
+          },
+          {
+            "id": "ocr",
+            "label": "EasyOCR",
+            "sub": "plate crop to text",
+            "x": 560,
+            "y": 150
+          },
+          {
+            "id": "fix",
+            "label": "Char correction",
+            "sub": "regex + format rules",
+            "x": 380,
+            "y": 150
+          },
+          {
+            "id": "out",
+            "label": "Plate per track",
+            "sub": "final read",
+            "x": 200,
+            "y": 150
+          }
         ],
         "edges": [
-          { "from": "vid", "to": "skip" },
-          { "from": "skip", "to": "yolo" },
-          { "from": "yolo", "to": "trk" },
-          { "from": "trk", "to": "ocr" },
-          { "from": "ocr", "to": "fix" },
-          { "from": "fix", "to": "out" }
+          {
+            "from": "vid",
+            "to": "skip"
+          },
+          {
+            "from": "skip",
+            "to": "yolo"
+          },
+          {
+            "from": "yolo",
+            "to": "trk"
+          },
+          {
+            "from": "trk",
+            "to": "ocr"
+          },
+          {
+            "from": "ocr",
+            "to": "fix"
+          },
+          {
+            "from": "fix",
+            "to": "out"
+          }
         ]
       }
     },
@@ -411,6 +939,7 @@
     "title": "PocketDesk",
     "subtitle": "Browser-based desktop streamer",
     "tag": "C# · Win32 · WebSockets",
+    "category": "desktop",
     "featured": true,
     "image": null,
     "plain": {
@@ -426,22 +955,65 @@
         "The browser is the entire client: zero install on the viewing side."
       ],
       "tradeoffs": [
-        ["Win32 GDI capture", "Simple and widely compatible, but not the lowest-overhead capture path available on Windows"],
-        ["WebSockets over WebRTC", "Simpler to deploy and debug, without WebRTC's adaptive transport"],
-        ["Browser-only client", "Limited to what the browser can render and send"]
+        [
+          "Win32 GDI capture",
+          "Simple and widely compatible, but not the lowest-overhead capture path available on Windows"
+        ],
+        [
+          "WebSockets over WebRTC",
+          "Simpler to deploy and debug, without WebRTC's adaptive transport"
+        ],
+        [
+          "Browser-only client",
+          "Limited to what the browser can render and send"
+        ]
       ],
-      "stack": ["C#", "Win32 GDI", "Node.js", "WebSockets"],
+      "stack": [
+        "C#",
+        "Win32 GDI",
+        "Node.js",
+        "WebSockets"
+      ],
       "metricsKey": "pocketdesk",
       "diagram": {
         "ariaLabel": "PocketDesk: a C# Win32 GDI capture host streams to a Node.js WebSocket relay, which serves a browser viewer.",
         "nodes": [
-          { "id": "cap", "label": "Capture host", "sub": "C# · Win32 GDI", "x": 40, "y": 80, "w": 190 },
-          { "id": "rel", "label": "WebSocket relay", "sub": "Node.js", "x": 265, "y": 80, "w": 190 },
-          { "id": "br", "label": "Browser viewer", "sub": "zero install", "x": 490, "y": 80, "w": 190 }
+          {
+            "id": "cap",
+            "label": "Capture host",
+            "sub": "C# · Win32 GDI",
+            "x": 40,
+            "y": 80,
+            "w": 190
+          },
+          {
+            "id": "rel",
+            "label": "WebSocket relay",
+            "sub": "Node.js",
+            "x": 265,
+            "y": 80,
+            "w": 190
+          },
+          {
+            "id": "br",
+            "label": "Browser viewer",
+            "sub": "zero install",
+            "x": 490,
+            "y": 80,
+            "w": 190
+          }
         ],
         "edges": [
-          { "from": "cap", "to": "rel", "label": "frames" },
-          { "from": "rel", "to": "br", "label": "WebSocket" }
+          {
+            "from": "cap",
+            "to": "rel",
+            "label": "frames"
+          },
+          {
+            "from": "rel",
+            "to": "br",
+            "label": "WebSocket"
+          }
         ]
       }
     },

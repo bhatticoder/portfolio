@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { CaseStudy } from "@/data/caseStudies";
+import { CaseStudy, projectCategories } from "@/data/caseStudies";
 import { SiteSettings, DEFAULT_SETTINGS } from "@/types/settings";
 import { updateCachedSettings } from "@/lib/useSiteSettings";
 import {
@@ -86,6 +86,7 @@ export default function AdminPage() {
     demoLink: "",
     writeupLink: "",
     videoLink: "",
+    category: "",
   });
 
   const loadProjects = useCallback(async () => {
@@ -345,6 +346,7 @@ export default function AdminPage() {
       demoLink: "",
       writeupLink: "",
       videoLink: "",
+      category: "",
     });
   };
 
@@ -371,6 +373,7 @@ export default function AdminPage() {
       demoLink: p.links.demo || "",
       writeupLink: p.links.writeup || "",
       videoLink: p.links.video || "",
+      category: p.category || "",
     });
   };
 
@@ -420,6 +423,7 @@ export default function AdminPage() {
       title: formData.title.trim(),
       subtitle: formData.subtitle.trim(),
       tag: formData.tag.trim(),
+      category: (formData.category || undefined) as CaseStudy["category"],
       image: formData.image.trim() || null,
       plain: {
         problem: formData.plainProblem.trim(),
@@ -950,6 +954,21 @@ export default function AdminPage() {
                         className="w-full px-3.5 py-2 rounded-lg border border-line bg-paper text-ink text-sm focus:outline-none focus:border-accent"
                         required
                       />
+                      <select
+                        value={formData.category}
+                        onChange={(e) =>
+                          setFormData({ ...formData, category: e.target.value })
+                        }
+                        aria-label="Project category"
+                        className="mt-2 w-full px-3.5 py-2 rounded-lg border border-line bg-paper text-ink text-sm focus:outline-none focus:border-accent"
+                      >
+                        <option value="">Category filter: none</option>
+                        {projectCategories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 

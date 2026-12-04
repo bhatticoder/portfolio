@@ -22,6 +22,15 @@ export interface ArchDiagramData {
   edges: ArchEdge[];
 }
 
+export const projectCategories = [
+  { id: "wordpress", label: "WordPress Sites" },
+  { id: "ai-vision", label: "AI & Computer Vision" },
+  { id: "ai-agents", label: "AI Agents & Automation" },
+  { id: "desktop", label: "Desktop & Tools" },
+] as const;
+
+export type CategoryId = (typeof projectCategories)[number]["id"];
+
 export interface CaseStudyPlain {
   problem: string;
   built: string;
@@ -49,6 +58,7 @@ export interface CaseStudy {
   title: string;
   subtitle: string;
   tag: string;
+  category?: CategoryId;
   image?: string | null;
   featured?: boolean;
   plain: CaseStudyPlain;
