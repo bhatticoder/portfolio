@@ -416,7 +416,7 @@
     "tag": "Computer Vision · 3D AI · TripoSR · PyQt6",
     "category": "ai-vision",
     "featured": true,
-    "image": null,
+    "image": "/videos/3d-scanner-poster.jpg",
     "plain": {
       "problem": "Creating textured 3D digital models from physical items normally requires expensive photogrammetry rigs or costly cloud subscriptions with recurring usage fees.",
       "built": "Developed a 100% local, open-source 3D generation system that takes images and outputs Blender-ready studio models in seconds with Arduino turntable hardware support.",
@@ -506,7 +506,93 @@
     "links": {
       "github": "https://github.com/bhatticoder/3D-Scanner-Project",
       "demo": null,
-      "writeup": null
+      "writeup": null,
+      "video": "/videos/3d-scanner-reel.mp4"
+    }
+  },
+  {
+    "id": "pakistani-politicians",
+    "title": "PoliticianAI",
+    "subtitle": "CNN image classifier that identifies Pakistani politicians from a photo",
+    "tag": "Deep Learning · CNN · Image Classification",
+    "category": "ai-vision",
+    "image": "/videos/pakistani-politicians-poster.jpg",
+    "plain": {
+      "problem": "Recognising public figures in news photos by hand is slow and error-prone.",
+      "built": "A web app where you drop in a photo and a trained CNN model tells you which Pakistani politician it is.",
+      "outcome": "Instant face-based identification across 18 politicians, usable by anyone in a browser."
+    },
+    "engineer": {
+      "problem": "Training an accurate face classifier from a small, imbalanced dataset of public-figure photos and serving it behind a simple web UI.",
+      "how": [
+        "Collected and cleaned a labelled image dataset of 18 Pakistani politicians.",
+        "Trained a convolutional neural network with augmentation to handle the small dataset.",
+        "Built a drag-and-drop web front end that sends the photo to the model and shows the prediction.",
+        "Deployed the front end on Vercel."
+      ],
+      "tradeoffs": [
+        [
+          "Fixed set of 18 classes",
+          "High accuracy on known faces, but it cannot recognise people outside the dataset"
+        ],
+        [
+          "Data augmentation over collecting more data",
+          "Faster to ship, at the cost of some robustness on unusual angles and lighting"
+        ]
+      ],
+      "stack": [
+        "Python",
+        "TensorFlow / Keras",
+        "CNN",
+        "Next.js",
+        "Vercel"
+      ],
+      "metricsKey": "pakistani-politicians",
+      "diagram": {
+        "ariaLabel": "PoliticianAI: photo upload, preprocessing, CNN classifier, prediction",
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Photo Upload",
+            "sub": "drag & drop",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n1",
+            "label": "Preprocess",
+            "sub": "resize & normalise",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n2",
+            "label": "CNN Model",
+            "sub": "18-class classifier",
+            "x": 490,
+            "y": 80,
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          }
+        ]
+      }
+    },
+    "links": {
+      "github": "https://github.com/bhatticoder/Pakistani-Politicians",
+      "demo": "https://pakistani-politicians.vercel.app",
+      "writeup": null,
+      "video": "/videos/pakistani-politicians-walkthrough.mp4"
     }
   },
   {
@@ -1021,6 +1107,176 @@
       "github": null,
       "demo": null,
       "writeup": null
+    }
+  },
+  {
+    "id": "unity-ar-mobile",
+    "title": "Mobile AR Experience",
+    "subtitle": "Image-marker augmented reality game built in Unity with a Flutter front end",
+    "tag": "Unity · Vuforia AR · Mobile",
+    "category": "game-dev",
+    "image": "/videos/unity-ar-poster.jpg",
+    "plain": {
+      "problem": "AR apps often feel laggy and are painful to ship to the App Store.",
+      "built": "A mobile AR experience where 3D content appears on printed image markers, wrapped in a Flutter app and ready for iOS.",
+      "outcome": "Smooth, responsive AR tracking on a phone, packaged for App Store release."
+    },
+    "engineer": {
+      "problem": "Keeping image-marker tracking responsive on mobile hardware while embedding Unity inside a Flutter app and getting native iOS builds to pass.",
+      "how": [
+        "Used Vuforia image targets for fast, stable marker tracking.",
+        "Rendered with Unity URP to keep frame rates high on mobile.",
+        "Integrated the Unity build into a Flutter front end.",
+        "Wrote custom editor scripts and fixed native iOS build issues for App Store readiness."
+      ],
+      "tradeoffs": [
+        [
+          "Vuforia image markers over markerless AR",
+          "Very stable tracking, but users need the printed marker"
+        ],
+        [
+          "Unity embedded in Flutter",
+          "Native-feeling app shell, with a more complex build pipeline"
+        ]
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "Vuforia",
+        "URP",
+        "Flutter",
+        "iOS"
+      ],
+      "metricsKey": "unity-ar-mobile",
+      "diagram": {
+        "ariaLabel": "Mobile AR: camera feed, Vuforia tracking, Unity URP rendering, Flutter app shell",
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Camera Feed",
+            "sub": "image marker",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n1",
+            "label": "Vuforia",
+            "sub": "marker tracking",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n2",
+            "label": "Unity URP",
+            "sub": "3D rendering",
+            "x": 490,
+            "y": 80,
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          }
+        ]
+      }
+    },
+    "links": {
+      "github": null,
+      "demo": null,
+      "writeup": "https://www.instagram.com/reel/DaTplTzMVSC/",
+      "video": "/videos/unity-ar-reel.mp4"
+    }
+  },
+  {
+    "id": "cyber-escape-game",
+    "title": "Cybersecurity Escape Room",
+    "subtitle": "2D Unity game that teaches password security through gameplay",
+    "tag": "Unity · 2D Game · EdTech",
+    "category": "game-dev",
+    "image": "/videos/cyber-escape-poster.jpg",
+    "plain": {
+      "problem": "Security awareness training is usually boring slides that people forget.",
+      "built": "A 2D escape-room game where players talk to an AI mentor, complete tasks and fix weak passwords to escape.",
+      "outcome": "Players learn real security habits by playing, with scoring and progress tracking."
+    },
+    "engineer": {
+      "problem": "Turning abstract security rules into game mechanics with clear feedback, while keeping movement, dialogue and puzzles smooth.",
+      "how": [
+        "Animated 2D player movement with boundary clamping and proximity-based NPC dialogue.",
+        "Floating task objects that trigger tutorial flows and objective tracking.",
+        "A password-breach puzzle that checks replacements against strength rules.",
+        "Real-time scoring, UI feedback panels and level transitions."
+      ],
+      "tradeoffs": [
+        [
+          "2D over 3D",
+          "Faster to build and runs anywhere, with a simpler visual style"
+        ],
+        [
+          "Scripted puzzles over open-ended play",
+          "Guarantees each lesson is learned, but less replay value"
+        ]
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "2D Animation",
+        "UI Toolkit"
+      ],
+      "metricsKey": "cyber-escape-game",
+      "diagram": {
+        "ariaLabel": "Cybersecurity escape room: player movement, NPC mentor dialogue, password puzzle, scoring",
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Player",
+            "sub": "2D movement",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n1",
+            "label": "AI Mentor",
+            "sub": "NPC dialogue",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n2",
+            "label": "Password Puzzle",
+            "sub": "strength rules",
+            "x": 490,
+            "y": 80,
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          }
+        ]
+      }
+    },
+    "links": {
+      "github": null,
+      "demo": null,
+      "writeup": "https://www.instagram.com/reel/DaToi3HM7Na/",
+      "video": "/videos/cyber-escape-reel.mp4"
     }
   }
 ]
