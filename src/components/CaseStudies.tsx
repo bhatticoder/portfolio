@@ -368,7 +368,7 @@ export function CaseStudies({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-paper border border-line rounded-lg text-xs font-medium text-ink hover:border-ink/40 transition-colors"
                     >
-                      <span>Live demo</span>
+                      <span>{cs.links.demo.includes("itch.io") ? "Play on itch.io" : "Live demo"}</span>
                       <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </a>
                   ) : cs.links.video ? null : (
