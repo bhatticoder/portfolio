@@ -1110,6 +1110,92 @@
     }
   },
   {
+    "id": "track-jacker",
+    "title": "Track Jacker",
+    "subtitle": "Road-building sky racer where the leader builds the track everyone else runs on",
+    "tag": "Unity · Game AI · WebGL",
+    "category": "game-dev",
+    "image": "/videos/track-jacker-poster.jpg",
+    "plain": {
+      "problem": "Most racing games have fixed tracks, so every race feels the same after a few tries.",
+      "built": "A sky racing game where whoever is in front builds the road live, laying ice, crumble and bouncy tiles to sabotage the racers behind. Overtake the leader and you take over building.",
+      "outcome": "A playable browser game with Quick Race, a Daily Challenge against your own ghost, and an Endless mode."
+    },
+    "engineer": {
+      "problem": "Making AI rivals that feel fair and fun at every skill level, on tracks that are generated during the race.",
+      "how": [
+        "Utility-AI rival bots that choose between the main road, side routes and recharging.",
+        "Dynamic difficulty: an Elo-style skill rating adjusts bot speed to how the player is doing.",
+        "Courses picked by a search that scores candidates through simulation.",
+        "An ML-Agents training setup (PPO + curiosity) for the bots.",
+        "WebGL build published on itch.io, with keyboard and gamepad support."
+      ],
+      "tradeoffs": [
+        [
+          "Utility AI over pure ML bots in the shipped build",
+          "Predictable, tunable rivals, while the ML-Agents setup keeps a path to learned behaviour"
+        ],
+        [
+          "Elo-based rubber-banding",
+          "Close races for every player, at the cost of some realism for expert players"
+        ]
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "ML-Agents",
+        "Utility AI",
+        "WebGL"
+      ],
+      "metricsKey": "track-jacker",
+      "diagram": {
+        "ariaLabel": "Track Jacker: leader builds the road, utility-AI bots pick routes, Elo rating tunes difficulty",
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "Architect",
+            "sub": "leader lays tiles",
+            "x": 30,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n1",
+            "label": "Utility-AI Bots",
+            "sub": "route & recharge choice",
+            "x": 260,
+            "y": 80,
+            "w": 180
+          },
+          {
+            "id": "n2",
+            "label": "Elo Difficulty",
+            "sub": "adaptive bot speed",
+            "x": 490,
+            "y": 80,
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "from": "n1",
+            "to": "n2"
+          }
+        ]
+      }
+    },
+    "links": {
+      "github": null,
+      "demo": "https://mudasar-bhatti.itch.io/track-jacker",
+      "writeup": null,
+      "video": "/videos/track-jacker-gameplay.mp4"
+    }
+  },
+  {
     "id": "unity-ar-mobile",
     "title": "Mobile AR Experience",
     "subtitle": "Image-marker augmented reality game built in Unity with a Flutter front end",

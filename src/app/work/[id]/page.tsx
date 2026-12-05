@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 h-10 bg-accent text-white font-sans text-sm font-medium rounded-xl hover:opacity-95 transition-opacity shadow-xs"
               >
-                <span>Live Demo</span>
+                <span>{project.links.demo.includes("itch.io") ? "Play on itch.io" : "Live Demo"}</span>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
               </a>
             ) : null}
