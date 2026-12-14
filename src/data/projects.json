@@ -1022,23 +1022,26 @@
   },
   {
     "id": "pocketdesk",
-    "title": "PocketDesk",
-    "subtitle": "Browser-based desktop streamer",
-    "tag": "C# · Win32 · WebSockets",
+    "title": "Pocket-Desk",
+    "subtitle": "Control your Windows PC from any phone browser, from anywhere",
+    "tag": "C# · Node.js · Cloudflare Tunnel",
     "category": "desktop",
     "featured": true,
-    "image": null,
+    "image": "/videos/pocketdesk-poster.jpg",
     "plain": {
-      "problem": "Remote access to a Windows computer normally means installing software on every device.",
-      "built": "PocketDesk streams the desktop straight into a web browser, so nothing needs to be installed on the viewing side.",
-      "outcome": "Open a link, see the desktop."
+      "problem": "Remote access to a Windows computer normally means installing apps on every device, setting up the router, and losing access after every power cut.",
+      "built": "A Windows app that puts your PC on your phone: open a link, type a 6-digit code, and use your computer by touch from home Wi-Fi or mobile data. It can also give a guest their own isolated Windows desktop, and comes back online by itself after a power cut.",
+      "outcome": "Live as a free public beta at trypocketdesk.me, with a one-click Windows installer."
     },
     "engineer": {
-      "problem": "Remote desktop usually means installing a client on the viewing side. PocketDesk streams a Windows desktop to any browser with nothing to install on the viewer's machine.",
+      "problem": "Reach a Windows PC from any phone browser over any network (4G, NAT, no port forwarding), keep it secure without accounts, and survive reboots and power cuts.",
       "how": [
-        "A C# host captures the screen through Win32 GDI.",
-        "A Node.js service relays frames over WebSockets.",
-        "The browser is the entire client: zero install on the viewing side."
+        "A C# helper captures the screen (GDI+ to JPEG) and a second one injects mouse and keyboard input; the browser is the entire client.",
+        "A Node.js relay (Express + Socket.IO) routes frames with ACK-based flow control, so slow networks never build a backlog.",
+        "A Cloudflare Tunnel publishes the relay over HTTPS, reachable from 4G without router changes, with a watchdog that restarts a dead link.",
+        "Security: 6-digit pairing codes with lockout, an HttpOnly admin session from a key kept in the URL fragment, strict CSP, and revocable delegated admin keys.",
+        "Guest workstations: one click starts a Windows Sandbox VM with a RAM cap and a shared folder, driven by its own agent.",
+        "Shipped as a per-user Windows installer with a tray app and bundled Node.js; auto-starts with Windows to survive power cuts."
       ],
       "tradeoffs": [
         [
@@ -1052,17 +1055,28 @@
         [
           "Browser-only client",
           "Limited to what the browser can render and send"
+        ],
+        [
+          "Free quick tunnel by default",
+          "Zero setup and zero cost, but the link changes on restart; a named Cloudflare tunnel gives a fixed link"
+        ],
+        [
+          "Windows Sandbox for guests",
+          "Real isolation with no extra software, but Windows runs only one sandbox at a time"
         ]
       ],
       "stack": [
         "C#",
         "Win32 GDI",
         "Node.js",
-        "WebSockets"
+        "Socket.IO",
+        "Cloudflare Tunnel",
+        "Windows Sandbox",
+        "Playwright"
       ],
       "metricsKey": "pocketdesk",
       "diagram": {
-        "ariaLabel": "PocketDesk: a C# Win32 GDI capture host streams to a Node.js WebSocket relay, which serves a browser viewer.",
+        "ariaLabel": "Pocket-Desk: a C# capture host streams to a Node.js relay, published through a Cloudflare Tunnel to a phone browser.",
         "nodes": [
           {
             "id": "cap",
@@ -1082,8 +1096,8 @@
           },
           {
             "id": "br",
-            "label": "Browser viewer",
-            "sub": "zero install",
+            "label": "Phone browser",
+            "sub": "via Cloudflare Tunnel",
             "x": 490,
             "y": 80,
             "w": 190
@@ -1098,15 +1112,16 @@
           {
             "from": "rel",
             "to": "br",
-            "label": "WebSocket"
+            "label": "HTTPS / WSS"
           }
         ]
       }
     },
     "links": {
       "github": null,
-      "demo": null,
-      "writeup": null
+      "demo": "https://trypocketdesk.me",
+      "writeup": null,
+      "video": "/videos/pocketdesk-reel.mp4"
     }
   },
   {
